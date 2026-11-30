@@ -28,7 +28,7 @@
 ```text
 car-rental-platform/
 ├── index.html
-├── listing.html          # (ან შესაბამისი გვერდები)
+├── listing.html          
 ├── details.html
 ├── checkout.html
 ├── css/
