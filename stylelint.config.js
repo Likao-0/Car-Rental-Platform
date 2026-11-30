@@ -1,0 +1,9 @@
+export default {
+  extends: ["stylelint-config-standard"],
+  rules: {
+    "color-no-invalid-hex": true,
+    "declaration-block-no-duplicate-properties": true,
+    "block-no-empty": true,
+    "selector-class-pattern": null
+  }
+};
