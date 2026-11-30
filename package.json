@@ -4,7 +4,7 @@
   "description": "Team Git and CI/CD Car Rental Project",
   "scripts": {
     "lint:html": "html-validate \"**/*.html\"",
-    "lint:css": "stylelint \"css/**/*.css\"",
+    "lint:css": "stylelint \"assets/css/**/*.css\"",
     "test": "playwright test"
   },
   "devDependencies": {
