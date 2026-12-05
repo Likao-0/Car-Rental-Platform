@@ -53,3 +53,57 @@ test.describe('Car Rental Platform - Navigation & Regression Tests', () => {
   });
 
 });
+
+test('5. All image paths in all HTML files recursively exist on disk', async () => {
+    const rootDir = path.resolve(__dirname, '..');
+    
+    // დამხმარე რეკურსიული ფუნქცია, რომელიც პოულობს ყველა .html ფაილს
+    function getHtmlFiles(dir, fileList = []) {
+      const files = fs.readdirSync(dir);
+      files.forEach(file => {
+        const filePath = path.join(dir, file);
+        const stat = fs.statSync(filePath);
+        
+        if (stat.isDirectory()) {
+          // გამოვტოვოთ არასაჭირო სერვისული ფოლდერები
+          if (!['node_modules', '.git', 'test-results', '.github'].includes(file)) {
+            getHtmlFiles(filePath, fileList);
+          }
+        } else if (file.endsWith('.html')) {
+          fileList.push(filePath);
+        }
+      });
+      return fileList;
+    }
+
+    const htmlFiles = getHtmlFiles(rootDir);
+    const missingImages = [];
+
+    for (const filePath of htmlFiles) {
+      const htmlContent = fs.readFileSync(filePath, 'utf-8');
+      
+      // ვპოულობთ ყველა src="..." ატრიბუტს <img> ტეგებში
+      const imgRegex = /<img[^>]+src="([^">]+)"/g;
+      let match;
+
+      while ((match = imgRegex.exec(htmlContent)) !== null) {
+        const imgSrc = match[1];
+        
+        // გარე ლინკებს (http/https) ვტოვებთ
+        if (imgSrc.startsWith('http') || imgSrc.startsWith('//')) continue;
+
+        // ვადგენთ სურათის რეალურ ფიზიკურ გზას დისკზე
+        const resolvedImgPath = path.resolve(path.dirname(filePath), imgSrc);
+        
+        if (!fs.existsSync(resolvedImgPath)) {
+          const relativeHtmlPath = path.relative(rootDir, filePath);
+          missingImages.push(`Page: ${relativeHtmlPath} | Broken path: ${imgSrc}`);
+        }
+      }
+    }
+
+    expect(
+      missingImages, 
+      `The following images do not exist on disk or have wrong paths:\n- ${missingImages.join('\n- ')}`
+    ).toHaveLength(0);
+  });
