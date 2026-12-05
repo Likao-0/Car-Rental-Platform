@@ -2,7 +2,7 @@
   --primary-blue: #3563e9;
   --primary-blue-hover: #264bc8;
   --bg-page: #f6f7f9;
-  --bg-white: #ffffff;
+  --bg-white: #fff;
   --text-dark: #1a202c;
   --text-muted: #90a3bf;
   --text-body: #596780;
@@ -10,6 +10,8 @@
   --radius-md: 10px;
   --radius-sm: 8px;
 }
+
+
 
 body {
   font-family: "Plus Jakarta Sans", sans-serif;
@@ -27,7 +29,7 @@ body {
 /* Header */
 .site-header {
   background-color: var(--bg-white);
-  border-bottom: 1px solid rgba(195, 212, 233, 0.4);
+  border-bottom: 1px solid rgb(195 212 233 / 40%);
   padding: 24px 0;
 }
 
@@ -55,7 +57,7 @@ body {
   width: 44px;
   height: 44px;
   border-radius: 50%;
-  border: 1px solid rgba(195, 212, 233, 0.4);
+  border: 1px solid rgb(195 212 233 / 40%);
   background: transparent;
   cursor: pointer;
   font-size: 16px;
@@ -193,7 +195,7 @@ body {
   width: 16px;
   height: 16px;
   border-radius: 50%;
-  background-color: rgba(53, 99, 233, 0.3);
+  background-color: rgb(53 99 233 / 30%);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -207,7 +209,7 @@ body {
 }
 
 .dot-light {
-  background-color: rgba(92, 175, 252, 0.3);
+  background-color: rgb(92 175 252 / 30%);
 }
 
 .dot-light .dot-inner {
@@ -387,7 +389,7 @@ body {
 
 .divider {
   border: none;
-  border-top: 1px solid rgba(195, 212, 233, 0.4);
+  border-top: 1px solid rgb(195 212 233 / 40%);
   margin: 24px 0;
 }
 
@@ -484,7 +486,7 @@ body {
 
 .footer-brand p {
   font-size: 16px;
-  color: rgba(19, 19, 19, 0.6);
+  color: rgb(19 19 19 / 60%);
   margin-top: 16px;
 }
 
@@ -508,8 +510,14 @@ body {
 
 .footer-col a {
   text-decoration: none;
-  color: rgba(19, 19, 19, 0.6);
+  color: rgb(19 19 19 / 60%);
   font-size: 16px;
+}
+
+/* Fixed specificity order */
+.legal-links a {
+  text-decoration: none;
+  color: var(--text-dark);
 }
 
 .footer-col a:hover {
@@ -529,13 +537,8 @@ body {
   gap: 48px;
 }
 
-.legal-links a {
-  text-decoration: none;
-  color: var(--text-dark);
-}
-
 /* Responsive */
-@media (max-width: 1024px) {
+@media (width <= 1024px) {
   .payment-grid {
     grid-template-columns: 1fr;
   }
@@ -545,7 +548,7 @@ body {
   }
 }
 
-@media (max-width: 640px) {
+@media (width <= 640px) {
   .form-row {
     grid-template-columns: 1fr;
   }
