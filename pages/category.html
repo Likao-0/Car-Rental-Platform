@@ -27,33 +27,159 @@
         </div>
     </header>
 
+    
     <main class="container page-main category-page">
 
-        <aside class="category-sidebar">
-            <h2>Filters</h2>
+        <div class="category-layout">
 
-            <section class="category-filter">
-                <h3>Type</h3>
-            </section>
+            <aside class="category-sidebar">
 
-            <section class="category-filter">
-                <h3>Capacity</h3>
-            </section>
+                <section class="category-filter">
+                    <h3>TYPE</h3>
 
-            <section class="category-filter">
-                <h3>Price</h3>
-            </section>
-        </aside>
+                    <label>
+                        <input type="checkbox" checked>
+                        Sport <span>(10)</span>
+                    </label>
 
-        <section class="category-content">
-            <h1>Available Cars</h1>
+                    <label>
+                        <input type="checkbox" checked>
+                        SUV <span>(12)</span>
+                    </label>
 
-            <div class="category-cars-grid">
-                <!-- Car cards will be added here -->
+                    <label>
+                        <input type="checkbox">
+                        MPV <span>(16)</span>
+                    </label>
+
+                    <label>
+                        <input type="checkbox">
+                        Sedan <span>(20)</span>
+                    </label>
+
+                    <label>
+                        <input type="checkbox">
+                        Coupe <span>(14)</span>
+                    </label>
+
+                    <label>
+                        <input type="checkbox">
+                        Hatchback <span>(14)</span>
+                    </label>
+                </section>
+
+                <section class="category-filter">
+                    <h3>CAPACITY</h3>
+
+                    <label>
+                        <input type="checkbox" checked>
+                        2 Person <span>(10)</span>
+                    </label>
+
+                    <label>
+                        <input type="checkbox">
+                        4 Person <span>(14)</span>
+                    </label>
+
+                    <label>
+                        <input type="checkbox">
+                        6 Person <span>(12)</span>
+                    </label>
+
+                    <label>
+                        <input type="checkbox" checked>
+                        8 or More <span>(16)</span>
+                    </label>
+                </section>
+
+                <section class="category-filter">
+                    <h3>PRICE</h3>
+
+                    <input type="range" min="0" max="100" value="80">
+
+                    <p>Max. $100.00</p>
+                </section>
+
+            </aside>
+
+            <div class="category-results">
+
+                <section class="booking-bar">
+                    <form class="booking-form" action="category.html" method="get">
+
+                        <fieldset class="booking-card">
+                            <legend>Pick - Up</legend>
+
+                            <div class="booking-fields">
+                                <label>
+                                    Locations
+                                    <select name="pickup_location">
+                                        <option value="">Select your city</option>
+                                        <option value="tbilisi">Tbilisi</option>
+                                        <option value="batumi">Batumi</option>
+                                        <option value="kutaisi">Kutaisi</option>
+                                    </select>
+                                </label>
+
+                                <label>
+                                    Date
+                                    <input type="date" name="pickup_date">
+                                </label>
+
+                                <label>
+                                    Time
+                                    <input type="time" name="pickup_time">
+                                </label>
+                            </div>
+                        </fieldset>
+
+                        <button type="submit" class="btn-swap" aria-label="Swap locations">
+                            ⇅
+                        </button>
+
+                        <fieldset class="booking-card">
+                            <legend>Drop - Off</legend>
+
+                            <div class="booking-fields">
+                                <label>
+                                    Locations
+                                    <select name="dropoff_location">
+                                        <option value="">Select your city</option>
+                                        <option value="tbilisi">Tbilisi</option>
+                                        <option value="batumi">Batumi</option>
+                                        <option value="kutaisi">Kutaisi</option>
+                                    </select>
+                                </label>
+
+                                <label>
+                                    Date
+                                    <input type="date" name="dropoff_date">
+                                </label>
+
+                                <label>
+                                    Time
+                                    <input type="time" name="dropoff_time">
+                                </label>
+                            </div>
+                        </fieldset>
+
+                    </form>
+                </section>
+
+                <section class="category-cars-section">
+                    <div class="category-cars-grid">
+
+                        <!-- Car cards will be added in the next step -->
+
+                    </div>
+                </section>
+
             </div>
-        </section>
+
+        </div>
 
     </main>
+
 
     <footer class="site-footer">
         <!-- Footer will be added in the next step -->
